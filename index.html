@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>דרישת תשלום</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="formScreen" class="screen active">
+        <div class="panel">
+          <div class="panel-header">
+            <h1>דרישת תשלום</h1>
+            <p>מילוי פרטים והפקת הטופס</p>
+          </div>
+
+          <form id="paymentForm" novalidate>
+            <div class="field-group">
+              <label for="recipient">לכבוד</label>
+              <input id="recipient" name="recipient" type="text" value="" required />
+            </div>
+
+            <div class="field-group">
+              <label for="address">כתובת</label>
+              <input id="address" name="address" type="text" value="" required />
+            </div>
+
+            <div class="field-group">
+              <label for="email">מייל</label>
+              <input id="email" name="email" type="email" value="" />
+            </div>
+
+            <div class="field-group">
+              <label for="signatureDate">תאריך</label>
+              <input id="signatureDate" name="signatureDate" type="date" required />
+            </div>
+
+            <div class="items-box">
+              <div class="items-header">
+                <h2>פריטים</h2>
+                <button id="addItemBtn" class="small-btn" type="button">+ הוספת שורה</button>
+              </div>
+              <div id="itemsList" class="items-list"></div>
+              <div class="items-total-row">
+                <span>סה"כ</span>
+                <strong id="itemsTotal">0.00 ₪</strong>
+              </div>
+            </div>
+
+            <div class="bank-box">
+              <h2>פרטי בנק להעברה</h2>
+              <p><strong>שם מוטב:</strong> שרה רבקה וינברגר</p>
+              <p><strong>בנק:</strong> לאומי</p>
+              <p><strong>סניף:</strong> 621</p>
+              <p><strong>מספר חשבון:</strong> 4869853</p>
+            </div>
+
+            <button type="submit" class="submit-btn">מילוי הטופס</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="previewScreen" class="screen">
+        <div class="preview-toolbar">
+          <button id="backBtn" class="secondary-btn" type="button">חזרה להזנה</button>
+          <button id="downloadBtn" class="download-btn" type="button">📥 הורדת הטופס כ-JPG</button>
+        </div>
+
+        <div id="formPreview" class="form-preview">
+          <div class="preview-card">
+            <div class="preview-header-clean">
+              <h2>דרישת תשלום</h2>
+            </div>
+
+            <div class="preview-grid">
+              <div class="preview-row-clean">
+                <span class="preview-label-clean">לכבוד</span>
+                <span id="previewRecipient" class="preview-value-clean"></span>
+              </div>
+              <div class="preview-row-clean">
+                <span class="preview-label-clean">כתובת</span>
+                <span id="previewAddress" class="preview-value-clean"></span>
+              </div>
+              <div class="preview-row-clean">
+                <span class="preview-label-clean">מייל</span>
+                <span id="previewEmail" class="preview-value-clean"></span>
+              </div>
+              <div class="preview-row-clean">
+                <span class="preview-label-clean">תאריך</span>
+                <span id="previewSignatureDate" class="preview-value-clean"></span>
+              </div>
+            </div>
+
+            <div class="preview-items-section">
+              <h3>פריטים</h3>
+              <table class="preview-items-table">
+                <thead>
+                  <tr>
+                    <th>פריט</th>
+                    <th>כמות</th>
+                    <th>מחיר יחידה</th>
+                    <th>סה"כ לפריט</th>
+                  </tr>
+                </thead>
+                <tbody id="previewItemsBody"></tbody>
+                <tfoot>
+                  <tr>
+                    <td>סה"כ</td>
+                    <td id="previewTotal"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div class="preview-bank-clean">
+              <h3>פרטי בנק להעברה</h3>
+              <p><strong>שם מוטב:</strong> שרה רבקה וינברגר</p>
+              <p><strong>בנק:</strong> לאומי</p>
+              <p><strong>סניף:</strong> 621</p>
+              <p><strong>מספר חשבון:</strong> 4869853</p>
+            </div>
+
+            <div class="preview-contact-below-bank">
+              <p><strong>ע.פ:</strong> 219205119</p>
+              <p><strong>טלפון:</strong> 0533112722</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
